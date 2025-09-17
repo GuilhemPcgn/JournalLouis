@@ -53,6 +53,16 @@ const Index = () => {
       publishedAt: "Il y a 8h",
       views: 18900,
     },
+    {
+      id: 5,
+      title: "Innovation technologique : l'avenir de l'information",
+      image: article1,
+      category: "Technologie",
+      author: "Paul Martin",
+      readTime: "6 min",
+      publishedAt: "Il y a 12h",
+      views: 11200,
+    },
   ];
 
   return (
@@ -71,7 +81,7 @@ const Index = () => {
         {/* Section principale des articles */}
         <div className="grid grid-cols-1 lg:grid-cols-3 min-h-screen">
           {/* Article principal - colonne gauche (2/3) */}
-          <div className="lg:col-span-2 p-4 lg:p-6">
+          <div className="lg:col-span-2 p-4 lg:p-6 space-y-4 lg:space-y-6">
             <ArticleCard
               title={articles[0].title}
               image={articles[0].image}
@@ -81,7 +91,20 @@ const Index = () => {
               readTime={articles[0].readTime}
               publishedAt={articles[0].publishedAt}
               views={articles[0].views}
-              className="h-[70vh] lg:h-[80vh] rounded-xl"
+              className="h-[80vh] lg:h-[80vh] rounded-xl"
+            />
+            
+            {/* Article supplémentaire sous l'article principal */}
+            <ArticleCard
+              title={articles[4].title}
+              image={articles[4].image}
+              variant="secondary"
+              category={articles[4].category}
+              author={articles[4].author}
+              readTime={articles[4].readTime}
+              publishedAt={articles[4].publishedAt}
+              views={articles[4].views}
+              className="h-60 lg:h-[80vh] rounded-lg"
             />
           </div>
           
@@ -89,7 +112,7 @@ const Index = () => {
           <div className="flex flex-col space-y-4 lg:space-y-6 p-4 lg:p-6">
             {/* Articles secondaires */}
             <div className="space-y-3 lg:space-y-4">
-              {articles.slice(1).map((article) => (
+              {articles.slice(1, 4).map((article) => (
                 <ArticleCard
                   key={article.id}
                   title={article.title}

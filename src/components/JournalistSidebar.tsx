@@ -14,16 +14,23 @@ export function JournalistSidebar({ className }: SidebarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navigation = [
-    { name: "Accueil", href: "/", current: true },
+    { name: "Accueil", href: "/" },
     { name: "Journalistes", href: "/journalistes" },
     { name: "Articles & Vidéos", href: "/articles" },
     { name: "E-commerce", href: "/boutique" },
     { name: "Soutenir", href: "/soutenir" },
   ];
 
+  // Icône personnalisée pour X (anciennement Twitter)
+  const XIcon = ({ className }: { className?: string }) => (
+    <span className={className} style={{ fontFamily: 'serif', fontSize: '1.5rem', lineHeight: '1', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+      𝕏
+    </span>
+  );
+
   const socialLinks = [
     { name: "Facebook", href: "#", icon: Facebook },
-    { name: "Twitter", href: "#", icon: Twitter },
+    { name: "X", href: "#", icon: XIcon },
     { name: "Instagram", href: "#", icon: Instagram },
   ];
 
@@ -74,14 +81,13 @@ export function JournalistSidebar({ className }: SidebarProps) {
                   <a
                     href={item.href}
                     className={cn(
-                      "block py-3 text-base font-medium transition-colors duration-200",
-                      item.current
-                        ? "text-sidebar-primary-foreground"
-                        : "text-sidebar-foreground/80 hover:text-sidebar-primary-foreground"
+                      "block py-3 text-base font-medium relative overflow-hidden group transition-colors duration-300",
                     )}
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    {item.name}
+                    <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-full">
+                      {item.name}
+                    </span>
                   </a>
                 </li>
               );

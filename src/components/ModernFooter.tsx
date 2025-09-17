@@ -1,4 +1,4 @@
-import { Facebook, Twitter, Instagram, Linkedin, Mail, MapPin, Phone, Award, Users, Globe } from "lucide-react";
+import { Facebook, X, Instagram, Linkedin, Mail, MapPin, Phone, Award, Users, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -10,6 +10,13 @@ interface ModernFooterProps {
 
 export function ModernFooter({ className }: ModernFooterProps) {
   const currentYear = new Date().getFullYear();
+
+  // Icône personnalisée pour X (anciennement Twitter)
+  const XIcon = ({ className }: { className?: string }) => (
+    <span className={className} style={{ fontFamily: 'serif', fontSize: '1rem', lineHeight: '1', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+      𝕏
+    </span>
+  );
 
   const footerSections = [
     {
@@ -43,7 +50,7 @@ export function ModernFooter({ className }: ModernFooterProps) {
 
   const socialLinks = [
     { name: "Facebook", href: "#", icon: Facebook },
-    { name: "Twitter", href: "#", icon: Twitter },
+    { name: "X", href: "#", icon: XIcon },
     { name: "Instagram", href: "#", icon: Instagram },
     { name: "LinkedIn", href: "#", icon: Linkedin }
   ];
@@ -55,7 +62,7 @@ export function ModernFooter({ className }: ModernFooterProps) {
   ];
 
   return (
-    <footer className={cn("bg-primary text-primary-foreground", className)}>
+    <footer className={cn("bg-primary text-primary-foreground md:ml-72", className)}>
       {/* Section principale */}
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
