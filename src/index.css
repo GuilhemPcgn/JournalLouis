@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Système de design pour le collectif de journalistes indépendants
+   Couleurs principales : Noir profond (#0D0D0D) et Blanc cassé (#F9F9F9) */
+
+@layer base {
+  :root {
+    /* Couleurs principales */
+    --background: 48 6% 97%; /* Blanc cassé #F9F9F9 */
+    --foreground: 0 0% 5%; /* Noir profond #0D0D0D */
+
+    /* Composants de base */
+    --card: 48 6% 97%;
+    --card-foreground: 0 0% 5%;
+
+    --popover: 48 6% 97%;
+    --popover-foreground: 0 0% 5%;
+
+    /* Couleurs primaires - journalisme moderne */
+    --primary: 0 0% 5%; /* Noir profond */
+    --primary-foreground: 48 6% 97%; /* Blanc cassé */
+
+    /* Couleurs secondaires - pour les accents subtils */
+    --secondary: 0 0% 15%; /* Gris très foncé */
+    --secondary-foreground: 48 6% 97%;
+
+    /* Couleurs atténuées */
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 25%;
+
+    /* Couleurs d'accent */
+    --accent: 0 0% 10%;
+    --accent-foreground: 48 6% 97%;
+
+    /* États d'erreur */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 48 6% 97%;
+
+    /* Bordures et inputs */
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 0 0% 5%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar spécifique au design éditorial */
+    --sidebar-background: 48 6% 97%; /* Blanc cassé pour la sidebar */
+    --sidebar-foreground: 0 0% 5%; /* Noir profond pour le texte */
+    --sidebar-primary: 0 0% 5%;
+    --sidebar-primary-foreground: 48 6% 97%;
+    --sidebar-accent: 0 0% 90%;
+    --sidebar-accent-foreground: 0 0% 5%;
+    --sidebar-border: 0 0% 85%;
+    --sidebar-ring: 0 0% 25%;
+
+    /* Typographie éditorialе */
+    --font-editorial: 'Georgia', 'Times New Roman', serif;
+    --font-sans: 'Inter', 'Helvetica', sans-serif;
+
+    /* Animations douces */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Ombres subtiles */
+    --shadow-editorial: 0 4px 20px rgba(13, 13, 13, 0.15);
+    --shadow-hover: 0 8px 30px rgba(13, 13, 13, 0.25);
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 48 6% 97%;
+    --card: 0 0% 5%;
+    --card-foreground: 48 6% 97%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 48 6% 97%;
+    --primary: 48 6% 97%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 48 6% 97%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 75%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 48 6% 97%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 48 6% 97%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 48 6% 97%;
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 48 6% 97%;
+    --sidebar-primary: 48 6% 97%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 48 6% 97%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 48 6% 97%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  }
+
+  /* Styles éditoriaux spécifiques */
+  .editorial-title {
+    font-family: var(--font-editorial);
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  .editorial-body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+}
+
+@layer utilities {
+  /* Transitions douces */
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  /* Ombres éditoriales */
+  .shadow-editorial {
+    box-shadow: var(--shadow-editorial);
+  }
+
+  .shadow-hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* Gradient overlay pour les images */
+  .gradient-overlay {
+    background: linear-gradient(180deg, transparent 0%, rgba(13, 13, 13, 0.8) 100%);
+  }
+
+  /* Animations personnalisées */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Effets de hover avancés */
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(13, 13, 13, 0.15);
+  }
+
+  .hover-glow {
+    transition: box-shadow 0.3s ease;
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 0 20px rgba(13, 13, 13, 0.2);
+  }
+
+  /* Effets de texte */
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary)) 50%, hsl(var(--muted-foreground)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Effets de glassmorphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-dark {
+    background: rgba(13, 13, 13, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
